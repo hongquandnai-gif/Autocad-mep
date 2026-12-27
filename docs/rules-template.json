@@ -1,0 +1,22 @@
+{
+  "name": {
+    "vi": "Quy tắc đo bóc của công ty (mẫu)",
+    "en": "Company measurement rules (template)"
+  },
+  "base": "PL6",
+  "void": {
+    "finish": 0.25,
+    "masonry": 0.25,
+    "formwork": 1,
+    "concrete": 0.1
+  },
+  "junction": [
+    "slab",
+    "beam",
+    "wall",
+    "column"
+  ],
+  "reveals": true,
+  "decimals": 3,
+  "note": "Fields left out take the values of base. void: openings (m²) and voids (m³) smaller than these are not deducted. junction: who owns the concrete where members meet, first wins. reveals: the reveals of openings count with the wall finish. decimals: of the bill. MEPF calculations follow QCVN 06:2022/BXD (SĐ 1:2023), TCVN 3890:2023, TCVN 7336:2021, TCVN 5738:2021, TCVN 7568-14:2025, TCVN 4513:1988, TCVN 4474:1987, TCVN 7957:2023, QCVN 07-2:2023/BXD, TCVN 9206:2012, TCVN 9207:2012, TCVN 7447, QCVN 12:2014/BXD, TCVN 9385:2012, TCVN 5687:2024, QCVN 09:2017/BXD. Have your quantity surveyor and lead MEPF engineer approve the set before use."
+}

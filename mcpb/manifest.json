@@ -1,0 +1,479 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "autocad-mcp",
+  "display_name": "AutoCAD MCP",
+  "version": "1.10.0",
+  "description": "AI drafting for construction drawings in AutoCAD: Claude draws, checks and takes off quantities of architecture, structure (TCVN calculation), interior, electrical and plumbing sets, plans from an image or a 3D model (AutoCAD 2021-2024).",
+  "long_description": "Connects Claude to the drawing open in AutoCAD through the **ACAD MCP Bridge** .NET add-in (socket 127.0.0.1:9877).\n\n- No Python or Node.js install needed: runs on the Node.js built into Claude Desktop.\n- First time: ask Claude to run the `install_autocad_bridge` tool, then restart AutoCAD (choose *Always load* if it asks about the unsigned add-in).\n- `draw_plan` draws a complete plan in one step: walls with clean junctions and material hatch, doors and windows cut into the walls, columns, grids with bubbles, stairs, rooms whose areas are measured from the walls, and exterior dimension chains, all on a professional layer standard (A-WALL, A-DOOR, S-GRID, A-ANNO-DIMS...).\n- Reference images: `view_image` (zoom and pixel grid), `attach_image` (calibrated underlay), `screenshot` to compare.\n- Construction sets from the same plan, each its own file: architecture, structure (with a preliminary TCVN calculation), interior, electrical (lighting and power plans, circuits, single-line and riser diagrams, load calculation) plumbing (supply and drainage plans, riser diagrams, septic tank, calculation), air conditioning and ventilation (loads, units, ducts) and fire protection layouts, with quantities and live Excel workbooks.\n- Quantities by layer/block (`quantity_takeoff`, CSV), drawing QA (`check_drawing`), sheets with title block (`create_layout`) and PDF export.\n- Every drawing edit is one Undo step.\n- Requires full AutoCAD 2021-2024 on Windows (not AutoCAD LT).\n- Sets in Vietnamese (TCVN conventions) or English (`language: \"en\"`).\n- Versions 1.2.1-1.3.0 were named *Construction AutoCAD MCP* (`construction-autocad-mcp`): if that extension is still installed, remove it after installing this one to avoid duplicate tools.",
+  "author": {
+    "name": "Khuong Doan"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2ez4gcx/autocad-mcp.git"
+  },
+  "homepage": "https://github.com/2ez4gcx/autocad-mcp",
+  "support": "https://github.com/2ez4gcx/autocad-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "AUTOCAD_MCP_PORT": "${user_config.port}",
+        "AUTOCAD_MCP_TIMEOUT": "${user_config.timeout}",
+        "AUTOCAD_MCP_CONFIRM": "${user_config.confirm_assumptions}",
+        "AUTOCAD_MCP_RULES": "${user_config.rules}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "ping",
+      "description": "Check the connection to AutoCAD"
+    },
+    {
+      "name": "drawing_info",
+      "description": "Overview of the open drawing"
+    },
+    {
+      "name": "list_layers",
+      "description": "List layers with entity counts"
+    },
+    {
+      "name": "list_blocks",
+      "description": "List blocks and reference counts"
+    },
+    {
+      "name": "query_entities",
+      "description": "Find entities and read their geometry"
+    },
+    {
+      "name": "selection_info",
+      "description": "Info on the selected objects"
+    },
+    {
+      "name": "quantity_takeoff",
+      "description": "Quantities by layer/block: lengths, areas, counts, CSV for Excel"
+    },
+    {
+      "name": "revision_cloud",
+      "description": "Cloud the places of a revision with its delta number (khoanh mây chỗ sửa đổi)"
+    },
+    {
+      "name": "compare_drawings",
+      "description": "Compare the drawing with an earlier version on disk and cloud what changed"
+    },
+    {
+      "name": "stretch_entities",
+      "description": "Stretch part of a drawing in place, as STRETCH (move a wall; dimensions follow)"
+    },
+    {
+      "name": "replace_text",
+      "description": "Find and replace text across texts, attributes, dimensions, tables and blocks"
+    },
+    {
+      "name": "convert_vietnamese_text",
+      "description": "Turn texts typed for TCVN3 fonts (.VnTime) into Unicode and move their styles to Arial"
+    },
+    {
+      "name": "manage_images",
+      "description": "List, unload, reload, replace, detach and purge attached images (refresh a render)"
+    },
+    {
+      "name": "retitle_view",
+      "description": "Change the title of views and fit the underline to the new title"
+    },
+    {
+      "name": "update_title_blocks",
+      "description": "Write a revision and other fields into the title blocks of every sheet"
+    },
+    {
+      "name": "check_annotations",
+      "description": "Find dimensions written over with the wrong value and area texts that are not their room's area; fix them"
+    },
+    {
+      "name": "list_texts",
+      "description": "List the texts of a drawing (distinct texts, language, handles) for review or translation"
+    },
+    {
+      "name": "update_texts",
+      "description": "Set the text of many entities by handle in one step (translations, corrections)"
+    },
+    {
+      "name": "clean_drawing",
+      "description": "Remove duplicates, zero-length entities and empty texts; merge overlapping lines"
+    },
+    {
+      "name": "describe_folder",
+      "description": "Map every drawing of a folder without opening it: register of sheets and views"
+    },
+    {
+      "name": "describe_drawing",
+      "description": "Read the map of a drawing: sheets, frames, title blocks, views with kind, floor, scale and window"
+    },
+    {
+      "name": "read_plan",
+      "description": "Read the plan of a drawing made by others into a plan description; preview it, or adopt it in place"
+    },
+    {
+      "name": "standardize_layers",
+      "description": "Make the layers of a drawing made by others consistent: map them to one standard (dry run first)"
+    },
+    {
+      "name": "list_views",
+      "description": "The views a drawing keeps (what each tool drew, its arguments, the plan): to update them in place"
+    },
+    {
+      "name": "measure_model",
+      "description": "Volumes of prisms and of their union, areas of faces with holes, by AutoCAD's solid modeler"
+    },
+    {
+      "name": "check_drawing",
+      "description": "Drawing QA: duplicates, open boundaries, SHX Vietnamese text, Defpoints..."
+    },
+    {
+      "name": "setup_layers",
+      "description": "Create the architectural layer standard or custom layers"
+    },
+    {
+      "name": "setup_styles",
+      "description": "Units, Vietnamese-safe text style, dimension style for a plot scale"
+    },
+    {
+      "name": "draw_entities",
+      "description": "Draw lines, polylines, arcs, text, hatches, dimensions, blocks, tables"
+    },
+    {
+      "name": "draw_plan",
+      "description": "Draw a complete floor plan: walls, doors, windows, columns, grids, stairs, rooms with measured areas, dimensions"
+    },
+    {
+      "name": "define_block",
+      "description": "Define a block from entity specs"
+    },
+    {
+      "name": "insert_plan_symbols",
+      "description": "A SketchUp model in 2D: furniture as blocks, walls, doors, ceiling plan with heights, elevations; updated when the model changes"
+    },
+    {
+      "name": "transform_entities",
+      "description": "Move, copy, rotate, scale, mirror, array, offset, explode"
+    },
+    {
+      "name": "set_properties",
+      "description": "Change layer, color, text, attributes..."
+    },
+    {
+      "name": "delete_entities",
+      "description": "Delete entities by handle"
+    },
+    {
+      "name": "select_entities",
+      "description": "Select entities in AutoCAD"
+    },
+    {
+      "name": "undo",
+      "description": "Undo the last step"
+    },
+    {
+      "name": "purge_drawing",
+      "description": "Purge unused items (keeps standard layers)"
+    },
+    {
+      "name": "run_lisp",
+      "description": "Run AutoLISP"
+    },
+    {
+      "name": "set_view",
+      "description": "Zoom / set the view"
+    },
+    {
+      "name": "screenshot",
+      "description": "Render the drawing to an image Claude sees"
+    },
+    {
+      "name": "view_image",
+      "description": "Look at an image file with crop and pixel grid"
+    },
+    {
+      "name": "attach_image",
+      "description": "Attach a reference image as a calibrated underlay"
+    },
+    {
+      "name": "import_pdf",
+      "description": "Redraw a PDF drawing page: real dimensions and text, at scale"
+    },
+    {
+      "name": "retype_pdf_text",
+      "description": "Replace text a PDF drew as strokes with real text"
+    },
+    {
+      "name": "import_drawing",
+      "description": "Insert a DWG/DXF (e.g. a SketchUp 2D export)"
+    },
+    {
+      "name": "create_layout",
+      "description": "Sheet layout with title block and scaled viewport"
+    },
+    {
+      "name": "export_pdf",
+      "description": "Plot layouts to a multi-page PDF"
+    },
+    {
+      "name": "save_drawing",
+      "description": "Save as DWG/DXF"
+    },
+    {
+      "name": "open_drawing",
+      "description": "Open a drawing"
+    },
+    {
+      "name": "close_drawing",
+      "description": "Close a drawing (unsaved changes only with discard)"
+    },
+    {
+      "name": "new_drawing",
+      "description": "New drawing from a template"
+    },
+    {
+      "name": "draw_elevation",
+      "description": "Draw elevations derived from the plan of draw_plan (same walls, openings, columns, grids), so they always agree"
+    },
+    {
+      "name": "draw_section",
+      "description": "Draw a section derived from the plan of draw_plan along a cut line (from/to, looking to its left or right like the plan's section mark, or mark"
+    },
+    {
+      "name": "draw_structure_detail",
+      "description": "Draw a reinforced-concrete detail at a detail scale (default 1:20 sections, 1:25 beams/footings) on the structural layers (S-CONC, S-REBR, S-REBR-STIR, S-ANNO-*"
+    },
+    {
+      "name": "rebar_schedule",
+      "description": "Bar schedule (bảng thống kê cốt thép)"
+    },
+    {
+      "name": "draw_structure_plan",
+      "description": "Structural framing plan of one slab (mặt bằng kết cấu dầm sàn) from the plan of draw_plan, for the structural set (its own drawing"
+    },
+    {
+      "name": "draw_beam_schedule",
+      "description": "Beam schedule (bảng mặt cắt dầm) of the structural set"
+    },
+    {
+      "name": "draw_slab_rebar_plan",
+      "description": "Slab reinforcement plan (mặt bằng bố trí thép sàn) with its bar table"
+    },
+    {
+      "name": "draw_column_schedule",
+      "description": "Column schedule (bảng thống kê cột): sections, table, elevations with laps and ties"
+    },
+    {
+      "name": "structural_calc",
+      "description": "Preliminary structural calculation (bảng tính kết cấu sơ bộ) of the frame of the plan of draw_plan, for the structural set"
+    },
+    {
+      "name": "draw_quantity_schedule",
+      "description": "Bar schedule of the whole structural set (bảng thống kê cốt thép"
+    },
+    {
+      "name": "verify_quantities",
+      "description": "Independent check of the bills: AutoCAD's solid modeler measures the structure and the finish faces again"
+    },
+    {
+      "name": "draw_structure_notes",
+      "description": "Structural general notes (ghi chú chung kết cấu) as tables"
+    },
+    {
+      "name": "draw_door_schedule",
+      "description": "Door and window schedule of the architectural set (bảng thống kê cửa đi, cửa sổ) from the plan of draw_plan or the doors of a SketchUp model"
+    },
+    {
+      "name": "draw_stair_detail",
+      "description": "Stair detail sheet of the architectural set (chi tiết cầu thang) for a U stair of the plan of draw_plan"
+    },
+    {
+      "name": "draw_roof_plan",
+      "description": "Roof plan of the architectural set (mặt bằng mái) from the plan of draw_plan, for flat roofs"
+    },
+    {
+      "name": "draw_cover_sheet",
+      "description": "Cover sheet of a set (tờ bìa)"
+    },
+    {
+      "name": "draw_drawing_list",
+      "description": "Drawing list (danh mục bản vẽ) of the set in this drawing"
+    },
+    {
+      "name": "draw_furniture_plan",
+      "description": "Furniture layout plan (mặt bằng bố trí nội thất)"
+    },
+    {
+      "name": "draw_floor_finish_plan",
+      "description": "Floor finish plan (mặt bằng lát sàn)"
+    },
+    {
+      "name": "draw_wall_finish_plan",
+      "description": "Wall finish plan (mặt bằng hoàn thiện tường)"
+    },
+    {
+      "name": "draw_ceiling_plan",
+      "description": "Reflected ceiling plan (mặt bằng trần đèn)"
+    },
+    {
+      "name": "draw_key_plan",
+      "description": "Key plans: door and window location plan with a table of the tags, or elevation key plan with a key in each room"
+    },
+    {
+      "name": "draw_detail_callout",
+      "description": "Detail callout: detail number over the sheet number (a field of that layout) with a leader"
+    },
+    {
+      "name": "draw_interior_elevation",
+      "description": "Interior elevations (triển khai mặt đứng nội thất) of the walls of one room, seen from inside, side by side"
+    },
+    {
+      "name": "draw_joinery_detail",
+      "description": "Joinery shop drawing (chi tiết đồ gỗ): kitchen, wardrobe, display casework with its section"
+    },
+    {
+      "name": "draw_finish_quantities",
+      "description": "Architectural finish quantities (bảng khối lượng hoàn thiện kiến trúc) of the building of draw_plan, floor by floor, for the architectural set"
+    },
+    {
+      "name": "lighting_calc",
+      "description": "Illuminance check of the lighting layout per room against TCVN 7114-1 (Em, Emin, U0, LPD)"
+    },
+    {
+      "name": "material_schedule",
+      "description": "Finish and material schedule (bảng thống kê vật liệu hoàn thiện)"
+    },
+    {
+      "name": "furniture_schedule",
+      "description": "Furniture schedule counted from the blocks, compared with a bill"
+    },
+    {
+      "name": "draw_electrical_plan",
+      "description": "Electrical lighting or power plan of a floor: lights, switches, sockets, air conditioners, boards, wiring by circuit"
+    },
+    {
+      "name": "draw_electrical_diagram",
+      "description": "Single-line diagram with board schedules, or the power riser diagram with the earthing detail"
+    },
+    {
+      "name": "electrical_calc",
+      "description": "Load calculation, breakers and cables, voltage drop, electrical bill of quantities, live Excel"
+    },
+    {
+      "name": "draw_plumbing_plan",
+      "description": "Water supply or drainage plan of a floor: shaft, pipes, fixtures, tank, pump, septic tank, manholes"
+    },
+    {
+      "name": "draw_plumbing_diagram",
+      "description": "Supply and drainage riser diagrams, or the septic tank and manhole details"
+    },
+    {
+      "name": "plumbing_calc",
+      "description": "Water demand, pipe sizes, tank, head, rainwater, septic tank volume, plumbing bill of quantities, live Excel"
+    },
+    {
+      "name": "draw_mep_notes",
+      "description": "General notes, legend and abbreviations of the electrical or plumbing set"
+    },
+    {
+      "name": "draw_cable_tray_plan",
+      "description": "Cable trays, conduit runs and data outlets over a plan"
+    },
+    {
+      "name": "cable_tray_schedule",
+      "description": "Bill of quantities of trays, supports, conduit, wires and data cables"
+    },
+    {
+      "name": "draw_hvac_plan",
+      "description": "Air conditioning and ventilation plan (mặt bằng điều hòa, thông gió): loads, units, pipes, ducts, fresh air"
+    },
+    {
+      "name": "hvac_schedule",
+      "description": "Bill of quantities of air conditioning and ventilation, cooling loads, live Excel"
+    },
+    {
+      "name": "draw_fire_plan",
+      "description": "Fire protection plan: alarm, sprinklers and hose cabinets, extinguishers and exit signs"
+    },
+    {
+      "name": "fire_schedule",
+      "description": "Count of the fire protection by room and floor, live Excel"
+    },
+    {
+      "name": "fire_calc",
+      "description": "Fire hydraulic, water tank, pump & alarm/extinguisher calculation per QCVN 06/TCVN 7336/5738/3890, live Excel"
+    },
+    {
+      "name": "draw_pipe_isometric",
+      "description": "Draw 2D Isometric or 3D Line MEP pipe networks with auto-detected junctions, valve symbols & live BOM"
+    },
+    {
+      "name": "install_autocad_bridge",
+      "description": "Install the ACAD MCP Bridge add-in into AutoCAD"
+    }
+  ],
+  "keywords": [
+    "autocad",
+    "cad",
+    "dwg",
+    "architecture",
+    "floor plan",
+    "drafting",
+    "quantity takeoff",
+    "boq",
+    "mcp"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "port": {
+      "type": "number",
+      "title": "AutoCAD bridge port",
+      "description": "TCP port of the ACAD MCP Bridge (default 9877). If you change it, also type MCPPORT in AutoCAD.",
+      "default": 9877,
+      "min": 1024,
+      "max": 65535,
+      "required": false
+    },
+    "timeout": {
+      "type": "number",
+      "title": "Timeout per command (s)",
+      "description": "How long to wait for AutoCAD on one command (default 120 s; raise it for takeoffs on very large drawings).",
+      "default": 120,
+      "min": 10,
+      "max": 3600,
+      "required": false
+    },
+    "confirm_assumptions": {
+      "type": "boolean",
+      "title": "Confirm assumptions before drawing",
+      "description": "When a drawing request leaves values out (wall thickness, heights, roof, finishes...), list the values that would be assumed and wait for confirmation before drawing (default on).",
+      "default": true,
+      "required": false
+    },
+    "rules": {
+      "type": "string",
+      "title": "Measurement rules",
+      "description": "The rule set of every bill of quantities: PL6 (Appendix VI of Circular 13/2021, the default), NET (the geometry as it is), or the full path of your company rule set (.json, see docs/rules-template.json).",
+      "default": "PL6",
+      "required": false
+    }
+  }
+}

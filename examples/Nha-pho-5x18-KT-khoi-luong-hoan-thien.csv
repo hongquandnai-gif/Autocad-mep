@@ -1,0 +1,41 @@
+﻿BẢNG KHỐI LƯỢNG HOÀN THIỆN KIẾN TRÚC
+STT;HẠNG MỤC CÔNG VIỆC;ĐƠN VỊ;KHỐI LƯỢNG;KL HÌNH HỌC;DIỄN GIẢI THEO TẦNG
+;I. LÁT NỀN, ỐP TƯỜNG, LEN;;;;
+1;Lát nền: Gạch porcelain 600x600;m²;190,346;190,346;"TẦNG 1: 62,293; TẦNG 2: 66,240; TẦNG 3: 61,813"
+2;Lát nền: Gạch chống trơn 300x300;m²;13,269;13,269;"TẦNG 1: 4,423; TẦNG 2: 4,423; TẦNG 3: 4,423"
+3;Lát nền: Gạch chống trơn ngoài trời 400x400;m²;88,216;88,216;"TẦNG 1: 4,428; TẦNG 2: 6,160; TẦNG 3: 10,588; TUM: 67,040"
+4;Len chân tường gạch cao 100;md;211,35;211,35;"TẦNG 1: 48,250; TẦNG 2: 57,250; TẦNG 3: 57,250; TUM: 48,600"
+5;Gạch ốp tường 300x600 ốp đến trần;m²;66,939;66,939;"TẦNG 1: 23,433; TẦNG 2: 21,753; TẦNG 3: 21,753"
+;II. BẢ MATIT, SƠN;;;;
+6;Bả matit, sơn trần thạch cao;m²;216,536;216,536;"TẦNG 1: 72,103; TẦNG 2: 74,410; TẦNG 3: 70,023"
+7;Bả matit tường trong;m²;562,504;562,504;"TẦNG 1: 158,393; TẦNG 2: 191,978; TẦNG 3: 171,633; TUM: 40,500"
+8;Sơn tường trong 1 nước lót, 2 nước phủ: Sơn nước hoàn thiện màu trắng;m²;562,504;562,504;"TẦNG 1: 158,393; TẦNG 2: 191,978; TẦNG 3: 171,633; TUM: 40,500"
+9;Bả matit, sơn tường ngoài 1 nước lót, 2 nước phủ;m²;653,207;653,207;"TẦNG 1: 207,842; TẦNG 2: 145,425; TẦNG 3: 168,962; TUM: 130,978"
+10;Bả matit, sơn trần bê tông (đáy sàn, đáy bản thang, đáy chiếu nghỉ);m²;60,725;60,725;"TẦNG 1: 13,865; TẦNG 2: 15,256; TẦNG 3: 19,644; TUM: 11,960"
+;III. TRẦN;;;;
+11;Trần thạch cao khung chìm, sơn trắng;m²;203,373;203,373;"TẦNG 1: 67,715; TẦNG 2: 70,023; TẦNG 3: 65,635"
+12;Trần thạch cao chống ẩm khung chìm, sơn trắng;m²;13,164;13,164;"TẦNG 1: 4,388; TẦNG 2: 4,388; TẦNG 3: 4,388"
+;IV. CHỐNG THẤM, MÁI;;;;
+13;Chống thấm sàn vệ sinh, quét lên tường 300;m²;20,199;20,199;"TẦNG 1: 6,733; TẦNG 2: 6,733; TẦNG 3: 6,733"
+14;Chống thấm sàn ban công, sân phơi, quét lên tường 300;m²;32,216;32,216;"TẦNG 1: 6,708; TẦNG 2: 9,400; TẦNG 3: 16,108"
+15;Chống thấm sân thượng, quét lên tường 300;m²;81,62;81,62;TUM: 81,620
+16;Láng vữa XM M75 tạo dốc i=2% sân thượng;m²;66,96;66,96;TUM: 66,960
+17;Láng vữa tạo dốc, chống thấm mái tum;m²;15,12;15,12;TUM: 15,120
+;V. CẦU THANG, LAN CAN;;;;
+18;Ốp đá granite mặt bậc, chiếu nghỉ;m²;28,376;28,376;"TẦNG 1: 8,265; TẦNG 2: 8,233; TẦNG 3: 8,233; TUM: 3,645"
+19;Ốp đá granite cổ bậc;m²;11,476;11,476;"TẦNG 1: 4,050; TẦNG 2: 3,713; TẦNG 3: 3,713"
+20;Len đá granite cao 100 theo bậc;md;43,221;43,221;"TẦNG 1: 13,093; TẦNG 2: 12,764; TẦNG 3: 12,764; TUM: 4,600"
+21;Lan can, tay vịn cầu thang;md;20,805;20,805;"TẦNG 1: 6,174; TẦNG 2: 5,978; TẦNG 3: 5,978; TUM: 2,675"
+22;Lan can ban công cao 1100;md;14,8;14,8;"TẦNG 2: 7,400; TẦNG 3: 7,400"
+;VI. CỬA ĐI, CỬA SỔ;;;;
+23;D1 - Cửa đi 2 cánh mở quay 2000x2400;bộ;1;1;"1 x 2,00 x 2,40 = 4,800 m²; Cửa nhôm hệ, kính cường lực 8 mm, phụ kiện đồng bộ"
+24;D2 - Cửa đi 1 cánh mở quay 800x2400;bộ;4;4;"4 x 0,80 x 2,40 = 7,680 m²; Cửa gỗ công nghiệp, khung bao gỗ, sơn PU, phụ kiện đồng bộ"
+25;D3 - Cửa đi 1 cánh mở quay 700x2400;bộ;3;3;"3 x 0,70 x 2,40 = 5,040 m²; Cửa nhôm hệ, kính mờ cường lực 8 mm, chịu nước (cửa khu vệ sinh), phụ kiện đồng bộ"
+26;D4 - Cửa đi 1 cánh mở quay 800x2400;bộ;3;3;"3 x 0,80 x 2,40 = 5,760 m²; Cửa nhôm hệ, kính cường lực 8 mm (cửa ra sân, ban công, ngoài trời), phụ kiện đồng bộ"
+27;D5 - Cửa đi lùa 2 cánh 1600x2400;bộ;2;2;"2 x 1,60 x 2,40 = 7,680 m²; Cửa lùa nhôm hệ, kính cường lực 8 mm"
+28;D6 - Cửa đi 1 cánh mở quay 800x2400;bộ;1;1;"1 x 0,80 x 2,40 = 1,920 m²; Cửa nhôm hệ, kính cường lực 8 mm (cửa ra sân, ban công, ngoài trời), phụ kiện đồng bộ"
+29;S1 - Cửa sổ mở quay 1200x1500;bộ;3;3;"3 x 1,20 x 1,50 = 5,400 m²; Cửa sổ nhôm hệ, kính cường lực 6,38 mm, có song bảo vệ"
+30;S2 - Cửa sổ mở quay 1200x1500;bộ;2;2;"2 x 1,20 x 1,50 = 3,600 m²; Cửa sổ nhôm hệ, kính cường lực 6,38 mm, có song bảo vệ"
+31;S3 - Cửa sổ mở quay 600x700;bộ;3;3;"3 x 0,60 x 0,70 = 1,260 m²; Cửa sổ nhôm hệ, kính cường lực 6,38 mm, có song bảo vệ"
+32;Tổng diện tích cửa đi;m²;32,88;32,88;
+33;Tổng diện tích cửa sổ;m²;10,26;10,26;

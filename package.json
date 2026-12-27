@@ -1,0 +1,14 @@
+{
+  "name": "autocad-mcp-workspace",
+  "version": "1.10.0",
+  "private": true,
+  "type": "module",
+  "description": "AutoCAD MCP MEPF workspace preview server and build/test runner",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs",
+    "build": "SKIP_BRIDGE=1 npm --prefix mcpb run build",
+    "test": "npm --prefix mcpb test",
+    "lint": "node --check dev-server.mjs && node --check web-command-docs.mjs && node --check mcpb/src/index.mjs && node --check mcpb/src/fire.mjs && node --check mcpb/src/pipeiso.mjs && node --check mcpb/src/plumbing.mjs && node --check mcpb/src/electrical.mjs && node --check mcpb/src/hvac.mjs"
+  }
+}
